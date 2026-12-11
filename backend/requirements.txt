@@ -1,0 +1,40 @@
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+pydantic-settings==2.7.1
+email-validator==2.2.0
+python-multipart==0.0.20
+
+# Database & Migrations
+sqlalchemy[asyncio]==2.0.36
+asyncpg==0.30.0
+psycopg2-binary==2.9.10
+aiosqlite==0.20.0
+alembic==1.14.0
+pgvector==0.3.6
+greenlet==3.1.1
+
+# Auth & Security
+python-jose[cryptography]==3.3.0
+bcrypt==4.2.1
+
+# Storage (MinIO / S3)
+minio==7.2.12
+
+# Background Tasks & Cache
+celery==5.4.0
+redis==5.2.1
+
+# Document Extraction & OCR
+pypdf==5.1.0
+python-docx==1.1.2
+Pillow==11.1.0
+pytesseract==0.3.13
+
+# AI / HTTP Client
+httpx==0.28.1
+numpy==2.2.1
+
+# Testing
+pytest==8.3.4
+pytest-asyncio==0.25.0

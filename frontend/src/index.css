@@ -1,0 +1,125 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #0b191b;
+    color: rgba(236, 253, 243, 0.92);
+  }
+  body {
+    font-family: "Inter Tight Variable", "Inter Tight", system-ui, sans-serif;
+    font-feature-settings: "ss01", "cv11";
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection {
+    background: rgba(94, 255, 136, 0.28);
+    color: #dcffe5;
+  }
+  :focus-visible {
+    outline: 2px solid #5eff88;
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+  /* Non-editable UI chrome should never show a text caret */
+  button,
+  nav,
+  [role="tab"],
+  [aria-current] {
+    caret-color: transparent;
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply font-mono text-eyebrow uppercase text-mint-200/80;
+  }
+  .hairline {
+    border-color: rgba(152, 254, 184, 0.1);
+  }
+  .glass {
+    background: rgba(14, 31, 34, 0.62);
+    backdrop-filter: blur(16px) saturate(140%);
+    -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border: 1px solid rgba(152, 254, 184, 0.1);
+  }
+  .surface {
+    background: linear-gradient(180deg, rgba(17, 37, 41, 0.72), rgba(14, 31, 34, 0.55));
+    border: 1px solid rgba(152, 254, 184, 0.09);
+  }
+  .grid-texture {
+    background-image:
+      linear-gradient(rgba(152, 254, 184, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(152, 254, 184, 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+  .noise::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+  .text-gradient-mint {
+    background: linear-gradient(180deg, #dcffe5 0%, #5eff88 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .fade-x {
+    mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 15%, #000 85%, transparent);
+  }
+  .input {
+    @apply w-full rounded-btn border border-line bg-ink-800/80 px-3.5 py-2.5 text-sm text-mint-50 placeholder:text-fog-500 transition-colors focus:border-mint-500/60 focus:outline-none focus:ring-2 focus:ring-mint-500/25;
+  }
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #061217;
+}
+::-webkit-scrollbar-thumb {
+  background: #1a3439;
+  border-radius: 999px;
+  border: 2px solid #061217;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #5eff88;
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
